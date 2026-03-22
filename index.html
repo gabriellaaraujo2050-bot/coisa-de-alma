@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nós</title>
+
+<style>
+
+body{
+background:#0e0e0e;
+color:#eaeaea;
+font-family: "Courier New", monospace;
+margin:0;
+text-align:center;
+}
+
+header{
+padding:60px 20px;
+font-size:40px;
+letter-spacing:2px;
+}
+
+.subtitle{
+opacity:0.7;
+font-size:16px;
+margin-top:10px;
+}
+
+section{
+max-width:800px;
+margin:auto;
+padding:40px 20px;
+}
+
+.card{
+background:#161616;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(255,255,255,0.05);
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:8px;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+button{
+margin-top:20px;
+background:#222;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#333;
+}
+
+footer{
+margin-top:60px;
+padding:20px;
+font-size:12px;
+opacity:0.5;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+Gabriella + Carol
+
+<div class="subtitle">
+um lugar só nosso
+</div>
+
+</header>
+
+<section>
+
+<div class="card">
+
+<h2>Sobre nós</h2>
+
+<p id="texto">
+nunca imaginei que uma festa de halloween mudaria tanto o rumo da minha vida rs
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>Tempo juntas</h2>
+
+<p id="contador"></p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>Nossas fotos</h2>
+
+<div class="gallery">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>Pequenas verdades</h2>
+
+<p id="frase">amor também é rir de besteira às 3 da manhã</p>
+
+<button onclick="novaFrase()">
+trocar frase
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+feito com carinho
+
+</footer>
+
+<script>
+
+const inicio = new Date("2024-11-14")
+
+function atualizarTempo(){
+
+const hoje = new Date()
+
+const diff = hoje - inicio
+
+const dias = Math.floor(diff/(1000*60*60*24))
+
+document.getElementById("contador").innerText =
+dias + " dias juntas"
+
+}
+
+atualizarTempo()
+
+const frases = [
+
+"amor é rir e chorar com a mesma pessoa",
+"minha linda",
+"pra sempre nós",
+"todo dia é inesquecível ao seu lado",
+"você é meu lugar favorito"
+
+]
+
+function novaFrase(){
+
+const frase = frases[Math.floor(Math.random()*frases.length)]
+
+document.getElementById("frase").innerText = frase
+
+}
+
+</script>
+
+</body>
+</html>
